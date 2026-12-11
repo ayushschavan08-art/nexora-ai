@@ -1,6 +1,6 @@
 
 # ============================================================
-# NEXORA AI V10 - COMPLETE BASIC APPLICATION
+# NEXORA AI V11 - PREMIUM UI EDITION APPLICATION
 # Gemini AI + Firebase Authentication + Firestore + Gradio
 # ============================================================
 
@@ -68,7 +68,7 @@ FIREBASE_AUTH_URL = (
 
 COLLECTION = "generated_content"
 
-print("NEXORA AI V10 CONFIGURATION: READY")
+print("NEXORA AI V11 CONFIGURATION: READY")
 
 # ------------------------------------------------------------
 # 2. COMMON HELPERS
@@ -526,19 +526,83 @@ def get_analytics(session):
 # 16. COMPLETE GRADIO APPLICATION
 # ============================================================
 
+NEXORA_V11_CSS = r"""
+:root {
+  --nx-ink: #172033;
+  --nx-muted: #68758b;
+  --nx-primary: #5146e5;
+  --nx-border: #e7eaf2;
+  --nx-surface: #ffffff;
+}
+.gradio-container {
+  max-width: 1180px !important;
+  margin: 0 auto !important;
+  background: #f6f7fb !important;
+  color: var(--nx-ink) !important;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif !important;
+}
+.gradio-container > .main { padding: 24px 22px 42px !important; }
+.nx-brandbar {
+  display:flex; align-items:center; justify-content:space-between; gap:16px;
+  padding:18px 22px; margin:4px 0 24px; border:1px solid var(--nx-border);
+  border-radius:18px; background:rgba(255,255,255,.94);
+  box-shadow:0 8px 28px rgba(26,36,65,.045);
+}
+.nx-brand { display:flex; align-items:center; gap:12px; }
+.nx-mark {
+  width:42px; height:42px; display:grid; place-items:center; border-radius:13px;
+  color:white; font-weight:800; font-size:18px;
+  background:linear-gradient(135deg,#5146e5,#8277ff);
+  box-shadow:0 6px 16px rgba(81,70,229,.22);
+}
+.nx-brandname { font-size:19px; font-weight:800; letter-spacing:-.5px; color:#172033; }
+.nx-tagline { color:#778198; font-size:11px; margin-top:2px; letter-spacing:1.4px; text-transform:uppercase; }
+.nx-pill { border:1px solid #e6e8f4; background:#f7f7ff; color:#5146e5; padding:7px 11px; border-radius:999px; font-size:11px; font-weight:700; }
+.nx-hero { padding:27px 28px; margin-bottom:20px; border-radius:20px; color:white;
+  background:radial-gradient(circle at 85% 15%,rgba(255,255,255,.2),transparent 28%),linear-gradient(115deg,#202b49,#343b70 58%,#5146e5);
+  box-shadow:0 14px 34px rgba(37,43,89,.14); }
+.nx-hero h1 { color:white !important; font-size:clamp(25px,4vw,36px) !important; line-height:1.15 !important; margin:0 0 9px !important; letter-spacing:-1.1px; }
+.nx-hero p { color:#e4e7ff !important; margin:0 !important; font-size:14px; max-width:660px; line-height:1.65; }
+.nx-eyebrow { color:#c9c7ff; text-transform:uppercase; letter-spacing:1.8px; font-size:10px; font-weight:800; margin-bottom:10px; }
+.gradio-container .tabs { border:1px solid var(--nx-border) !important; border-radius:17px !important; padding:8px !important; background:#fff !important; box-shadow:0 8px 25px rgba(26,36,65,.035); }
+.gradio-container button[role="tab"] { border-radius:10px !important; font-weight:650 !important; }
+.gradio-container button[role="tab"][aria-selected="true"] { background:#efefff !important; color:#4338ca !important; }
+.gradio-container .block, .gradio-container .form { border-color:var(--nx-border) !important; }
+.gradio-container input, .gradio-container textarea, .gradio-container [role="listbox"] { border-radius:10px !important; }
+.gradio-container textarea:focus, .gradio-container input:focus { border-color:#8c85f5 !important; box-shadow:0 0 0 3px rgba(81,70,229,.09) !important; }
+.gradio-container button.primary { background:linear-gradient(135deg,#5146e5,#6c63f0) !important; border:0 !important; border-radius:10px !important; font-weight:700 !important; box-shadow:0 5px 13px rgba(81,70,229,.18); }
+.gradio-container button.secondary { border-radius:10px !important; font-weight:650 !important; }
+.nx-section-note { color:#778198; font-size:13px; line-height:1.6; margin-top:-5px; }
+.nx-footer { text-align:center; color:#8790a3; font-size:11px; padding:22px 8px 4px; letter-spacing:.2px; }
+@media(max-width:640px) {
+ .gradio-container > .main { padding:12px 10px 28px !important; }
+ .nx-brandbar { padding:14px; margin-bottom:14px; }
+ .nx-hero { padding:21px 18px; border-radius:16px; }
+ .nx-pill { display:none; }
+}
+"""
+
 with gr.Blocks(
-    title="Nexora AI V10 - Create Automate Grow"
+    title="Nexora AI | Create. Automate. Grow."
 ) as app:
 
     session_state = gr.State(None)
 
-    # HEADER
-    gr.Markdown("""
-    # ✨ NEXORA AI
-    ### Create. Automate. Grow.
-    **Your AI Partner for a Smarter Tomorrow.**
-
-    Welcome to your regional AI content workspace.
+    # BRAND HEADER
+    gr.HTML("""
+    <div class="nx-brandbar">
+      <div class="nx-brand">
+        <div class="nx-mark">N</div>
+        <div><div class="nx-brandname">NEXORA AI</div>
+        <div class="nx-tagline">Create. Automate. Grow.</div></div>
+      </div>
+      <div class="nx-pill">REGIONAL AI CONTENT STUDIO</div>
+    </div>
+    <div class="nx-hero">
+      <div class="nx-eyebrow">Your creative workspace</div>
+      <h1>Good ideas deserve<br>great content.</h1>
+      <p>Create, refine and organize marketing content for your business in Marathi, Hindi and English — all in one focused workspace.</p>
+    </div>
     """)
 
     # --------------------------------------------------------
@@ -547,8 +611,8 @@ with gr.Blocks(
 
     with gr.Column(visible=True) as login_panel:
 
-        gr.Markdown("## Welcome to Nexora AI")
-        gr.Markdown("Create an account or login to continue.")
+        gr.Markdown("## Welcome back")
+        gr.Markdown('<div class="nx-section-note">Sign in to continue to your content workspace, or create an account to get started.</div>')
 
         email_input = gr.Textbox(
             label="Email",
@@ -579,8 +643,8 @@ with gr.Blocks(
     with gr.Column(visible=False) as dashboard:
 
         gr.Markdown("""
-        ## 🚀 Nexora AI Workspace
-        Generate, improve and manage your business content.
+        ## Your workspace
+        <div class="nx-section-note">Choose a tool below to create content, keep your ideas organized and understand your activity.</div>
         """)
 
         with gr.Tabs():
@@ -987,12 +1051,8 @@ with gr.Blocks(
         ]
     )
 
-    gr.Markdown("""
-    ---
-    **NEXORA AI V10**
-    Create. Automate. Grow.
-
-    Regional AI Content Assistant
+    gr.HTML("""
+    <div class="nx-footer">NEXORA AI · CREATE. AUTOMATE. GROW. · MADE FOR BUSINESSES ACROSS INDIA</div>
     """)
 
 
@@ -1001,7 +1061,7 @@ with gr.Blocks(
 # ------------------------------------------------------------
 
 print("==========================================")
-print("NEXORA AI V10 - COMPLETE BASIC APP")
+print("NEXORA AI V11 - PREMIUM UI EDITION")
 print("==========================================")
 print("Firebase Authentication: READY")
 print("Gemini AI Engine: READY")
@@ -1022,6 +1082,7 @@ if __name__ == "__main__":
         server_name="0.0.0.0",
         server_port=int(os.environ.get("PORT", "7860")),
         share=False,
-        theme=gr.themes.Soft(),
+        theme=gr.themes.Soft(primary_hue="indigo", secondary_hue="slate", neutral_hue="slate"),
+        css=NEXORA_V11_CSS,
         debug=False
     )
